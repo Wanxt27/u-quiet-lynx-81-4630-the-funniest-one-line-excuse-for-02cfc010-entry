@@ -1,7 +1,7 @@
 // The Funniest One-Line Excuse for Being Late — make.fun entry (program/v1).
 // Writes one original one-line excuse to /output/entry.txt.
 // Node 22, stdlib only, no network, no dependencies.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const EXCUSE =
   "I was on time, but then time itself filed a restraining order and I legally had to stay 500 feet away.";
@@ -21,6 +21,8 @@ if (EXCUSE.includes("\n") || EXCUSE.includes("\r")) {
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
+// Remove only the target file, never the output directory itself.
+rmSync(OUT_FILE, { force: true });
 writeFileSync(OUT_FILE, EXCUSE, "utf8");
 
 // Read the file back and confirm what landed is exactly what we wrote,
